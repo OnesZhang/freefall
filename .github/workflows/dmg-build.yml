@@ -1,0 +1,41 @@
+# Build the macOS DMG on demand (fork convenience): ad-hoc signed, never
+# published. Mirrors the dmg job in release.yml, minus the release
+# environment and signing/notary secrets, which this fork does not have.
+name: DMG Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dmg-build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RUST_TOOLCHAIN: "1.98.1"
+
+jobs:
+  dmg:
+    name: dmg
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build Freefall.dmg (ad-hoc signed)
+        run: scripts/build_dmg.sh
+      - name: Mount it and prove the app runs its bundled brain
+        run: scripts/check_dmg.sh
+      - name: Upload the DMG
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: Freefall-macOS-dmg
+          path: dist/Freefall.dmg
+          if-no-files-found: error
+          retention-days: 7
