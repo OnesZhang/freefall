@@ -121,7 +121,7 @@ struct SpeechRecognitionSection: View {
     var body: some View {
         Section(header: FormHeader("Speech recognition")) {
             Picker("Understand speech with", selection: $state.speechModel) {
-                Text("Cloud").tag("")
+                Text(state.isCustom ? state.customSTT?.recipient ?? "Custom STT" : "Cloud").tag("")
                 ForEach(LocalSpeechModel.all.filter { models.state($0.id) == .ready || $0.id == state.speechModel }) {
                     Text(String(format: L10n.string("%1$@ (on this Mac)"), $0.name)).tag($0.id)
                 }
@@ -174,7 +174,11 @@ struct SpeechRecognitionSection: View {
     }
 
     var note: String {
-        state.speechModel.isEmpty
+        if state.isCustom, !state.voiceKeptLocal {
+            guard let server = state.customSTT else { return L10n.string("Set a speech endpoint in Settings > Models.") }
+            return String(format: L10n.string("%@ on %@ transcribes speech."), server.model, server.recipient)
+        }
+        return state.speechModel.isEmpty
             ? L10n.string("Your voice goes to a cloud service. Download a model below (from Hugging Face) to transcribe on this Mac instead, with no key.")
             : L10n.string("Used for the talk keys. Your voice stays on this Mac; the text of what you say still goes to your model. Live mode stays off while a model here is in use, because it streams your voice to its model.")
     }
