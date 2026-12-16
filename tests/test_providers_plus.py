@@ -453,9 +453,7 @@ def test_ark_defaults_to_its_api_and_key():
 def test_ark_deepseek_turns_thinking_off(offline, server, tmp_path, monkeypatch):
     conf = tmp_path / "ark.toml"
     conf.write_text(f'[base_urls]\nark = "{server.url}/v1"\n')
-    server.routes[("POST", "/v1/chat/completions")] = lambda body: sse(
-        {"choices": [{"delta": {"content": "ok"}}]}
-    )
+    server.routes[("POST", "/v1/chat/completions")] = lambda body: sse({"choices": [{"delta": {"content": "ok"}}]})
     monkeypatch.setenv("ARK_API_KEY", "ark-test-key")
     p = get_provider("ark:deepseek-v4.1-flash-1214", load_config(conf))
     assert collect(p) == "ok"
@@ -467,9 +465,7 @@ def test_ark_deepseek_turns_thinking_off(offline, server, tmp_path, monkeypatch)
 def test_ark_non_deepseek_models_keep_their_default_thinking(offline, server, tmp_path):
     conf = tmp_path / "ark.toml"
     conf.write_text(f'[base_urls]\nark = "{server.url}/v1"\n')
-    server.routes[("POST", "/v1/chat/completions")] = lambda body: sse(
-        {"choices": [{"delta": {"content": "ok"}}]}
-    )
+    server.routes[("POST", "/v1/chat/completions")] = lambda body: sse({"choices": [{"delta": {"content": "ok"}}]})
     p = get_provider("ark:doubao-seed-2.1-lite", load_config(conf))
     collect(p)
     assert "thinking" not in server.requests[0]["body"]

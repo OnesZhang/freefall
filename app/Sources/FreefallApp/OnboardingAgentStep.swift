@@ -14,8 +14,8 @@ enum KeyCheckPhase: Equatable {
 extension OnboardingView {
     static let manualProviders: [(value: String, title: String)] = [
         ("OpenAI", "OpenAI"), ("Anthropic", "Anthropic"), ("Gemini", "Gemini"),
-        ("OpenRouter", "OpenRouter"), ("DeepSeek", "DeepSeek"), ("Local", "Ollama"),
-        (CustomServer.name, "Custom"),
+        ("OpenRouter", "OpenRouter"), ("DeepSeek", "DeepSeek"), ("Volcengine Ark", "Volcengine Ark"),
+        ("Local", "Ollama"), (CustomServer.name, "Custom"),
     ]
 
     var chosen: BrainLaunch.Provider { BrainLaunch.provider(named: state.provider) }
@@ -196,7 +196,7 @@ extension OnboardingView {
                         } else {
                             keyRow
                         }
-                        modelRow
+                        if state.provider != CustomServer.name { modelRow }
                         Text(dataLine(state.provider)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink)
                     }
                     if !state.chatgptSignIn.usable, state.chatgptSignIn != .unchecked, state.chatgptSignIn != .missing {
