@@ -339,6 +339,9 @@ struct OnboardingView: View {
                     RoundedRectangle(cornerRadius: 2).fill(OB.action).frame(width: 4).padding(.vertical, 14)
                         .accessibilityHidden(true)
                 }
+            Text(Disclosure.onDeviceSpeech)
+                .font(.callout).foregroundStyle(OB.ink2)
+                .fixedSize(horizontal: false, vertical: true)
             if let new = state.disclosureNewLine {
                 Label(new, systemImage: "exclamationmark.circle.fill")
                     .font(.system(.body, weight: .semibold)).foregroundStyle(OB.ink)
@@ -390,7 +393,7 @@ struct OnboardingView: View {
     }
 
     static let permissionInfo = [
-        PermissionInfo(icon: "hand.tap.fill", name: "Accessibility",
+        PermissionInfo(icon: "hand.tap.fill", name: ControlPermission.name(),
                        why: "Press buttons and type for you. Stops the moment you touch the mouse.", pane: "Privacy_Accessibility"),
         PermissionInfo(icon: "rectangle.dashed.badge.record", name: "Screen Recording",
                        why: "See your screen, so it knows where to click.", pane: "Privacy_ScreenCapture"),
@@ -444,6 +447,9 @@ struct OnboardingView: View {
                 Text(L10n.string(p.name)).font(.system(.title3, weight: .semibold)).foregroundStyle(OB.ink)
                 Text(L10n.string(p.why)).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
                 if isMic, let note = micNote { Text(L10n.string(note)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink) }
+                if i == 0, let note = ControlPermission.note() {
+                    Text(L10n.string(note)).font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+                }
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 8)

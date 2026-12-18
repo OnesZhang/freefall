@@ -85,7 +85,7 @@ extension OnboardingView {
     var speechNote: String {
         state.speechModel.isEmpty
             ? L10n.string("Nothing downloads until you pick a model. You can continue without one and pick it later in Settings > Voice.")
-            : L10n.string("Your voice stays on this Mac. The text of what you say still goes to your model.")
+            : L10n.string("Your voice stays on this Mac, so Live mode stays off. The text of what you say still goes to your model.")
     }
 
     func speechRow(_ m: LocalSpeechModel) -> some View {

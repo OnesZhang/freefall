@@ -16,12 +16,12 @@ extension AppState {
     }
 
     /// Capture an immutable mapping before the launch queue reads the Keychain.
-    func keyReader() -> () -> [String: String] {
+    func keyReader(accounts: [String]? = nil) -> () -> [String: String] {
         let read = brainKeys
-        let accounts = keyAccountsForBrain
+        let effectiveAccounts = accounts ?? keyAccountsForBrain
         let names = Dictionary(uniqueKeysWithValues: activeServers.map { ($0.account, $0.service.key) })
         return {
-            let values = read(accounts)
+            let values = read(effectiveAccounts)
             var keys: [String: String] = [:]
             for account in accounts { keys[names[account] ?? account] = values[account] }
             return keys
